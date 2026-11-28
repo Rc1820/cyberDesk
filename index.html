@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cyberDesk | Open-Source Cybersecurity Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="glass-card sticky top-0 z-50 px-6 py-4 flex flex-wrap justify-between items-center gap-3 border-b border-slate-800">
+    <a href="index.html" class="flex items-center space-x-2">
+      <span class="text-2xl">🛡️</span>
+      <span class="text-2xl font-bold text-white">cyber<span class="text-emerald-400">Desk</span></span>
+    </a>
+    <div class="flex items-center space-x-5 text-sm">
+      <a href="courses.html" class="text-slate-300 hover:text-emerald-400 font-semibold">Courses (7)</a>
+      <a href="tools.html" class="text-slate-300 hover:text-emerald-400 font-semibold">Tools & Terminal</a>
+      <a href="ai-ctf.html" class="text-slate-300 hover:text-emerald-400 font-semibold">AI & CTF Arena</a>
+      <div id="studentAuthArea"></div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 w-full flex-grow">
+
+    <!-- Hero Section -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full font-semibold">
+        Open-Source Full-Stack Cybersecurity Platform
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mt-4 leading-tight">
+        Master Cybersecurity <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">From Zero to Defense</span>
+      </h1>
+      <p class="text-slate-400 text-sm md:text-base mt-3">
+        7 structured career paths, 28 interactive labs, Python payload generators, simulated Linux terminal, AI mentor, and live CTF challenges.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="courses.html" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition">
+          🚀 Start Learning Paths
+        </a>
+        <a href="ai-ctf.html" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold px-6 py-3 rounded-xl text-sm transition">
+          🚩 Enter CTF Arena
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Student Progress & Streak Card -->
+    <div id="dashboardProgressCard" class="glass-card p-6 rounded-2xl mb-8 border-l-4 border-l-emerald-400"></div>
+
+    <!-- 7 Career Tracks Grid -->
+    <h2 class="text-2xl font-bold text-white mb-4">📚 7 Specialized Learning Tracks</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      <a href="courses.html?track=networking" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">🌐</span>
+        <h3 class="text-lg font-bold text-white mt-2">Networking Concepts</h3>
+        <p class="text-xs text-slate-400 mt-1">OSI Model, Subnetting, DNS/ARP, Firewalls & Wireshark.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=linux" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">🐧</span>
+        <h3 class="text-lg font-bold text-white mt-2">Linux Fundamentals</h3>
+        <p class="text-xs text-slate-400 mt-1">CLI Navigation, Permissions, Cron Jobs & Bash Scripting.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=itsecurity" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">🔐</span>
+        <h3 class="text-lg font-bold text-white mt-2">IT Security</h3>
+        <p class="text-xs text-slate-400 mt-1">CIA Triad, Cryptography, PKI, IAM & Zero Trust.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=pentesting" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">⚔️</span>
+        <h3 class="text-lg font-bold text-white mt-2">Penetration Testing</h3>
+        <p class="text-xs text-slate-400 mt-1">Recon, Service Auditing, OWASP Top 10 & Remediation.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=soc" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">📡</span>
+        <h3 class="text-lg font-bold text-white mt-2">SOC Operations</h3>
+        <p class="text-xs text-slate-400 mt-1">SIEM Triage, Event Logs, Phishing & Incident Response.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=blueteam" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">🛡️</span>
+        <h3 class="text-lg font-bold text-white mt-2">Blue Team Defense</h3>
+        <p class="text-xs text-slate-400 mt-1">MITRE ATT&CK, Forensics, YARA Rules & Hardening.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="courses.html?track=devops" class="glass-card p-5 rounded-2xl hover:border-emerald-500 transition block">
+        <span class="text-2xl">⚙️</span>
+        <h3 class="text-lg font-bold text-white mt-2">DevOps & Cloud</h3>
+        <p class="text-xs text-slate-400 mt-1">Git Hygiene, Docker Security, CI/CD SAST & Cloud IAM.</p>
+        <span class="inline-block mt-3 text-xs text-emerald-400 font-semibold">4 Modules →</span>
+      </a>
+      <a href="tools.html" class="glass-card p-5 rounded-2xl border border-cyan-500/40 hover:border-cyan-400 transition block">
+        <span class="text-2xl">💻</span>
+        <h3 class="text-lg font-bold text-cyan-300 mt-2">Interactive Lab Tools</h3>
+        <p class="text-xs text-slate-400 mt-1">Python Script Generator & Simulated Linux Terminal.</p>
+        <span class="inline-block mt-3 text-xs text-cyan-400 font-semibold">Launch Tools →</span>
+      </a>
+    </div>
+
+    <!-- Live Global Leaderboard Section -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+      <div class="flex justify-between items-center mb-4">
+        <div>
+          <span class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded font-semibold">Live Database Ranking</span>
+          <h2 class="text-xl font-bold text-white mt-2">🏆 cyberDesk Global Leaderboard</h2>
+        </div>
+        <button onclick="loadLeaderboard()" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-400 px-3 py-1.5 rounded-lg border border-slate-700">↻ Refresh</button>
+      </div>
+      <div id="leaderboardList" class="space-y-2 text-sm text-slate-300">
+        Loading rankings...
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+    cyberDesk Open-Source Platform • Built by E. Ramcharan
+  </footer>
+
+  <script src="progress.js"></script>
+  <script>
+    async function loadLeaderboard() {
+      const listEl = document.getElementById("leaderboardList");
+      if (!listEl) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/leaderboard`);
+        const users = await res.json();
+        if (!users.length) {
+          listEl.innerHTML = `<p class="text-slate-400 text-xs">No students registered yet. Be the #1 on the leaderboard!</p>`;
+          return;
+        }
+        listEl.innerHTML = users.map((u, i) => `
+          <div class="flex justify-between items-center bg-slate-900/80 border border-slate-800 px-4 py-2.5 rounded-xl">
+            <div class="flex items-center space-x-3">
+              <span class="font-extrabold ${i === 0 ? 'text-amber-400' : i === 1 ? 'text-slate-300' : i === 2 ? 'text-amber-600' : 'text-slate-500'}">#${i + 1}</span>
+              <span class="font-bold text-white">${u.username}</span>
+              <span class="text-[11px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">${u.role}</span>
+            </div>
+            <div class="flex items-center space-x-4 text-xs font-bold">
+              <span class="text-amber-400">🔥 ${u.streak}d</span>
+              <span class="text-emerald-400">⚡ ${u.xp} XP</span>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        listEl.innerHTML = `<p class="text-rose-400 text-xs">⚠️ Backend offline. Start FastAPI server to view live leaderboard.</p>`;
+      }
+    }
+    document.addEventListener("DOMContentLoaded", loadLeaderboard);
+  </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cyberDesk | Learning Paths & Modules</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .track-btn.active {
+      background-color: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="glass-card sticky top-0 z-50 px-6 py-4 flex flex-wrap justify-between items-center gap-3 border-b border-slate-800">
+    <a href="index.html" class="flex items-center space-x-2">
+      <span class="text-2xl">🛡️</span>
+      <span class="text-2xl font-bold text-white">cyber<span class="text-emerald-400">Desk</span></span>
+    </a>
+    <div class="flex items-center space-x-4 text-sm">
+      <a href="tools.html" class="text-slate-300 hover:text-emerald-400">Tools & Terminal</a>
+      <a href="ai-ctf.html" class="text-slate-300 hover:text-emerald-400">AI & CTF</a>
+      <a href="index.html" class="text-slate-300 hover:text-emerald-400">← Dashboard</a>
+      <div id="studentAuthArea"></div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 w-full flex-grow">
+    
+    <!-- Track Switcher Tabs (All 7 Courses) -->
+    <div class="flex flex-wrap gap-2 mb-8 pb-4 border-b border-slate-800">
+      <button onclick="loadTrack('networking')" id="btn-networking" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">🌐 Networking</button>
+      <button onclick="loadTrack('linux')" id="btn-linux" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">🐧 Linux</button>
+      <button onclick="loadTrack('itsecurity')" id="btn-itsecurity" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">🔐 IT Security</button>
+      <button onclick="loadTrack('pentesting')" id="btn-pentesting" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">⚔️ Pentesting</button>
+      <button onclick="loadTrack('soc')" id="btn-soc" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">📡 SOC</button>
+      <button onclick="loadTrack('blueteam')" id="btn-blueteam" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">🛡️ Blue Team</button>
+      <button onclick="loadTrack('devops')" id="btn-devops" class="track-btn px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold hover:border-emerald-500 transition">⚙️ DevOps</button>
+    </div>
+
+    <!-- Course Header -->
+    <div class="glass-card p-6 rounded-2xl mb-8 border-l-4 border-l-emerald-400">
+      <span id="trackBadge" class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded">Learning Path</span>
+      <h1 id="trackTitle" class="text-3xl font-bold text-white mt-2">Loading Course...</h1>
+      <p id="trackDesc" class="text-slate-400 text-sm mt-1"></p>
+    </div>
+
+    <!-- Modules Container -->
+    <div id="modulesContainer" class="space-y-6"></div>
+
+  </main>
+
+  <script src="progress.js"></script>
+  <script>
+    const coursesData = {
+      networking: {
+        badge: "Foundation Track • 4 Modules",
+        title: "🌐 Networking Concepts (Complete)",
+        desc: "Internet architecture, IP subnetting, core protocols, mariyu packet analysis ni zero nundi nerchukondi.",
+        modules: [
+          {
+            title: "Module 1: OSI Model & TCP/IP Architecture",
+            concept: "Data oka device nundi inkoka device ki velladaniki 7 layers (Physical, Data Link, Network, Transport, Session, Presentation, Application) dwara travel chestundi. Network Layer (IP), Transport Layer (TCP/UDP), mariyu Application Layer (HTTP/DNS) troubleshooting ki chala mukhyam.",
+            scenario: "Real-World Scenario: Oka internal web server open avvakapothe, engineer mundu Layer 3 (Ping/IP connectivity), taruvatha Layer 4 (Port 80/443), taruvatha Layer 7 (HTTP status code) check chestadu.",
+            command: "ping -c 4 8.8.8.8 && traceroute google.com",
+            question: "HTTP mariyu DNS protocols OSI model lo ye layer lo pani chestayi?",
+            answer: "Application"
+          },
+          {
+            title: "Module 2: IPv4 Addressing, Private IPs & Subnetting",
+            concept: "IPv4 lo 32-bit addresses untayi. Office networks lo Private IP ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) vaadatham. '/24' (255.255.255.0) ante aa network lo 254 usable host IPs untayi.",
+            scenario: "Real-World Scenario: SOC alert lo '192.168.1.45' kanipisthe, adi internal office LAN device ani ventane gurthinchavachu.",
+            command: "ip a",
+            question: "192.168.1.0/24 subnet lo enni usable host IP addresses untayi?",
+            answer: "254"
+          },
+          {
+            title: "Module 3: Core Protocols (DNS, DHCP, ARP & ICMP)",
+            concept: "DHCP automatic ga devices ki IP assign chestundi. DNS domain names ni IP addresses ga marchutundi. ARP local network lo IP address ki MAC address ni map chestundi.",
+            scenario: "Real-World Scenario: Website domain name tho open avvakapoyina direct IP tho open avthunte, problem DNS resolution (Port 53) lo undani ardham.",
+            command: "nslookup example.com && arp -a",
+            question: "Local network lo IP address nundi physical MAC address telusukune protocol enti?",
+            answer: "ARP"
+          },
+          {
+            title: "Module 4: Firewalls, NAT & Packet Analysis",
+            concept: "NAT multiple private devices ni okate public IP dwara internet ki connect chestundi. Firewalls IP, Port, mariyu Protocol rules aadharanga traffic ni control chestayi.",
+            scenario: "Real-World Scenario: Wireshark lo unencrypted HTTP login traffic ni filter cheyadaniki 'http.request.method == \"POST\"' vaadatham.",
+            command: "ss -tulnp",
+            question: "Private LAN IPs ni Public IP ga marchi internet access icche technology peru enti?",
+            answer: "NAT"
+          }
+        ]
+      },
+      linux: {
+        badge: "Foundation Track • 4 Modules",
+        title: "🐧 Linux Fundamentals (Complete)",
+        desc: "Servers mariyu Security tools anni Linux lo ne run avuthayi. CLI, Permissions, Processes, mariyu Shell Scripting ni master cheyandi.",
+        modules: [
+          {
+            title: "Module 1: Essential Navigation & File Manipulation",
+            concept: "Linux filesystem '/' (root) nundi start avtundi. Folders maradaniki 'cd', hidden files chudadaniki 'ls -la', mariyu text search ki 'grep' vaadatham.",
+            scenario: "Real-World Scenario: Server audit chesetappudu '/etc' folder lo specific configuration parameters vethakadaniki grep chala fast ga pani chestundi.",
+            command: "grep -rnw '/etc/' -e 'Port' 2>/dev/null",
+            question: "Current working directory full path chupinche Linux command enti?",
+            answer: "pwd"
+          },
+          {
+            title: "Module 2: File Permissions, Ownership & Chmod",
+            concept: "Linux lo prathi file ki User (u), Group (g), Others (o) permissions untayi: Read (r=4), Write (w=2), Execute (x=1). 'chmod 755' ante owner ki full access, others ki read+execute ivvadam.",
+            scenario: "Real-World Scenario: SSH private key file ('id_rsa') ki permissions ekkuva unte SSH reject chestundi — daaniki strict ga 'chmod 600 id_rsa' set cheyali.",
+            command: "chmod 600 id_rsa && ls -l id_rsa",
+            question: "Owner ki matrame Read + Write (4+2) permission ivvalante chmod number entha pettali?",
+            answer: "600"
+          },
+          {
+            title: "Module 3: Process Management, Services & Cron Jobs",
+            concept: "Background lo run avutunna programs ni 'ps aux' tho chudochu. System services (Apache, SSH) ni 'systemctl' tho manage chestam. Scheduled tasks ni 'crontab' lo pedatham.",
+            scenario: "Real-World Scenario: Server CPU spike ayinappudu, ye process ekkuva resources vaadutundo telusukodaniki 'ps aux --sort=-%cpu' run chestam.",
+            command: "ps aux | grep ssh && cat /etc/crontab",
+            question: "Linux lo scheduled tasks (automatic jobs) ni configure chese utility peru enti?",
+            answer: "crontab"
+          },
+          {
+            title: "Module 4: Bash Scripting & Log Auditing",
+            concept: "Repeated administrative tasks ni automate cheyadaniki Bash scripts ('#!/bin/bash') raastham. Pipes ('|') vaadi log files nundi useful metrics extract cheyochu.",
+            scenario: "Real-World Scenario: Log file lo ekkuvasarlu kanipinchina IP addresses ni sort chesi count cheyadaniki 'sort | uniq -c' pipeline vaadatham.",
+            command: "cut -d' ' -f1 access.log | sort | uniq -c | sort -nr | head -n 5",
+            question: "Prathi Bash script file first line lo unde shebang syntax enti?",
+            answer: "#!/bin/bash"
+          }
+        ]
+      },
+      itsecurity: {
+        badge: "Core Security • 4 Modules",
+        title: "🔐 IT Security Fundamentals (Complete)",
+        desc: "CIA Triad, Cryptography, Identity & Access Management (IAM), mariyu Enterprise Governance principles.",
+        modules: [
+          {
+            title: "Module 1: The CIA Triad & Risk Management",
+            concept: "Information security moodu pillars meeda aadharapadi untundi: Confidentiality (unauthorized access aapadam), Integrity (data tamper avvakunda chudadam), mariyu Availability (systems eppudu accessible ga undadam).",
+            scenario: "Real-World Scenario: Banking database lo balance amount evaraina unauthorized ga marchithe, adi Integrity violation avtundi.",
+            command: "sha256sum important_document.pdf",
+            question: "Data tamper avvakunda original ga undi ani confirm chese CIA Triad pillar enti?",
+            answer: "Integrity"
+          },
+          {
+            title: "Module 2: Cryptography, Hashing & PKI",
+            concept: "Symmetric encryption (AES) lo okate key vaadatham, Asymmetric encryption (RSA) lo Public & Private keys vaadatham. Hashing (SHA-256) one-way verification kosam vaadatham. PKI digital certificates (TLS/HTTPS) dwara trust establish chestundi.",
+            scenario: "Real-World Scenario: Website ki padlock icon (HTTPS) ravadaniki CA (Certificate Authority) sign chesina TLS certificate server lo install cheyali.",
+            command: "openssl s_client -connect example.com:443",
+            question: "Encryption mariyu Decryption renditiki okate secret key vaade cryptography type enti? (Symmetric or Asymmetric)",
+            answer: "Symmetric"
+          },
+          {
+            title: "Module 3: Identity & Access Management (IAM)",
+            concept: "Authentication (nuvvu evaro verify cheyadam - MFA) mariyu Authorization (neeku em permissions unnayo decide cheyadam - RBAC). Principle of Least Privilege (PoLP) prakaram user ki avasaramaina minimum access matrame ivvali.",
+            scenario: "Real-World Scenario: Intern ki production database delete chese admin access ivvakunda kevalam read-only role ivvadam Principle of Least Privilege.",
+            command: "id && groups",
+            question: "User ki avasaramaina minimum permissions matrame icche security principle peru enti? (Least Privilege)",
+            answer: "Least Privilege"
+          },
+          {
+            title: "Module 4: Endpoint Security & Zero Trust Architecture",
+            concept: "Traditional perimeter security kakunda, 'Zero Trust' model lo 'Never Trust, Always Verify' rule follow avutharu — internal network lo unna prathi request ni verify chestaru. EDR tools endpoints ni continuous ga monitor chestayi.",
+            scenario: "Real-World Scenario: Employee laptop compromised ayina, Zero Trust network segmentation valla lateral movement jaragakunda critical servers safe ga untayi.",
+            command: "ufw status verbose",
+            question: "'Never Trust, Always Verify' ane principle meeda pani chese security model peru enti?",
+            answer: "Zero Trust"
+          }
+        ]
+      },
+      pentesting: {
+        badge: "Offensive Security • 4 Modules",
+        title: "⚔️ Penetration Testing & Web Security (Complete)",
+        desc: "Authorized security testing lifecycle, Reconnaissance concepts, OWASP Top 10 defenses, mariyu Security Remediation.",
+        modules: [
+          {
+            title: "Module 1: Pentesting Lifecycle & Rules of Engagement",
+            concept: "Ethical hacking eppudu written permission (Rules of Engagement) tho start avtundi. Five phases: Reconnaissance (information gathering), Scanning, Vulnerability Assessment, Verification, mariyu Reporting.",
+            scenario: "Real-World Scenario: Client ichina IP scope bayata unna servers ni scan cheyadam legal violation — anduke scope verification first step.",
+            command: "whois example.com && dig example.com ANY",
+            question: "Authorized penetration test start chese mundu sign chese legal scope document peru enti? (Rules of Engagement)",
+            answer: "Rules of Engagement"
+          },
+          {
+            title: "Module 2: Network Discovery & Service Auditing",
+            concept: "Active scanning dwara target network lo live hosts, open ports, mariyu outdated service versions ni identify chestam. Unnecessary open ports ni close cheyadam attack surface ni taggistundi.",
+            scenario: "Real-World Scenario: Audit lo unencrypted Telnet (Port 23) open ga kanipisthe, daanini disable chesi encrypted SSH (Port 22) vaadamani recommend chestam.",
+            command: "nmap -sV --top-ports 100 <authorized-target>",
+            question: "Unencrypted Telnet service default ga ye port number use chestundi?",
+            answer: "23"
+          },
+          {
+            title: "Module 3: Web Application Security (OWASP Top 10)",
+            concept: "Web apps lo Injection flaws, Broken Access Control (IDOR), mariyu Cross-Site Scripting (XSS) common risks. Server-side input validation, parameterized queries, mariyu proper session controls dwara veetini prevent chestam.",
+            scenario: "Real-World Scenario: User URL lo '?user_id=101' ni '102' ga marchi vere user profile chudagaligithe, adi IDOR (Broken Access Control) vulnerability.",
+            command: "curl -I https://example.com  # Inspect HTTP security headers",
+            question: "SQL Injection prevent cheyadaniki database queries lo vaade secure coding method enti? (Parameterized Queries)",
+            answer: "Parameterized Queries"
+          },
+          {
+            title: "Module 4: System Hardening & Remediation Reporting",
+            concept: "Pentest lo dorikina vulnerabilities ni CVSS severity (Critical, High, Medium, Low) prakaram classify chesi, developers ki clear remediation steps tho report ivvali.",
+            scenario: "Real-World Scenario: Outdated software version valla vulnerability unte, vendor security patch apply cheyadam primary remediation.",
+            command: "apt list --upgradable",
+            question: "Vulnerabilities severity ni 0.0 nundi 10.0 scale lo measure chese standard system peru enti?",
+            answer: "CVSS"
+          }
+        ]
+      },
+      soc: {
+        badge: "Defensive Operations • 4 Modules",
+        title: "📡 SOC Operations (Complete)",
+        desc: "SIEM monitoring, Alert Triage, Phishing Email Investigation, mariyu Incident Response workflows.",
+        modules: [
+          {
+            title: "Module 1: SIEM Architecture & Alert Triage",
+            concept: "SIEM (Splunk, Wazuh, Microsoft Sentinel) servers, firewalls, mariyu endpoints nundi logs collect chesi correlate chestundi. Tier-1 SOC Analyst alerts ni triage chesi False Positives nundi True Positives ni separate chestadu.",
+            scenario: "Real-World Scenario: Midnight 2:00 AM ki HR employee account nundi foreign IP tho login alert vasthe, adi True Positive compromise ayye chance ekkuva.",
+            command: "grep 'Failed password' /var/log/auth.log | tail -n 15",
+            question: "Real-time lo multiple security devices nundi logs collect chesi alerts generate chese central tool category enti? (SIEM)",
+            answer: "SIEM"
+          },
+          {
+            title: "Module 2: Windows Event Logs & Linux Auth Monitoring",
+            concept: "Windows Security Logs lo Event ID 4624 (Successful Logon), Event ID 4625 (Failed Logon), mariyu Event ID 4688 (Process Creation) chala mukhyam. Linux lo '/var/log/auth.log' mariyu '/var/log/syslog' monitor chestam.",
+            scenario: "Real-World Scenario: Oka workstation meeda 'powershell.exe -EncodedCommand' process creation (Event ID 4688) kanipisthe ventane investigate cheyali.",
+            command: "journalctl -u ssh --since '1 hour ago'",
+            question: "Windows Security Event Logs lo Failed Logon attempt ki sambandhinchina Event ID number enti?",
+            answer: "4625"
+          },
+          {
+            title: "Module 3: Phishing Email Header & IOC Analysis",
+            concept: "Phishing investigation lo email headers ('Return-Path', 'Received', SPF, DKIM, DMARC) verify cheyali. Suspicious links leda attachments ni direct ga open cheyakunda VirusTotal leda sandbox lo IOCs (Hashes, Domains) check cheyali.",
+            scenario: "Real-World Scenario: Display name 'CEO' ani unna, 'Return-Path' vere unknown domain chupisthe adi spoofed phishing email.",
+            command: "sha256sum suspicious_attachment.pdf",
+            question: "Email sender domain authentication verify chese moodu protocols lo okati SPF; migatha renditilo okati rayandi (DKIM or DMARC)",
+            answer: "DKIM"
+          },
+          {
+            title: "Module 4: Incident Response Lifecycle (PICERL)",
+            concept: "NIST/SANS Incident Response 6 phases: Preparation, Identification, Containment (isolate affected host), Eradication (remove malware), Recovery (restore clean backups), mariyu Lessons Learned.",
+            scenario: "Real-World Scenario: Ransomware infection detect avvagane network cable/Wi-Fi disconnect chesi host ni isolate cheyadam 'Containment' phase.",
+            command: "iptables -A INPUT -s <malicious-ip> -j DROP",
+            question: "Infected system nundi vere systems ki attack spread avvakunda isolate chese IR phase peru enti?",
+            answer: "Containment"
+          }
+        ]
+      },
+      blueteam: {
+        badge: "Defensive Engineering • 4 Modules",
+        title: "🛡️ Blue Team Defense & Forensics (Complete)",
+        desc: "Threat Hunting, MITRE ATT&CK Mapping, Digital Forensics, mariyu Linux/Windows Hardening.",
+        modules: [
+          {
+            title: "Module 1: MITRE ATT&CK Framework & Threat Hunting",
+            concept: "MITRE ATT&CK attackers vaade Tactics (Initial Access, Persistence, Privilege Escalation) mariyu Techniques ni map chestundi. Threat Hunting lo alerts kosam wait cheyakunda proactive ga hidden threats vethukutham.",
+            scenario: "Real-World Scenario: Attacker persistence kosam Linux cron jobs leda Windows Registry Run keys marchademo ani proactive ga audit cheyadam.",
+            command: "ls -la /etc/cron* /var/spool/cron/crontabs/",
+            question: "Adversary tactics mariyu techniques ni classify chese global knowledge base framework peru enti? (MITRE ATT&CK)",
+            answer: "MITRE ATT&CK"
+          },
+          {
+            title: "Module 2: Disk & Memory Forensics Basics",
+            concept: "Incident jarigaka volatile data (RAM processes, network connections) mundu capture cheyali (Order of Volatility). Disk files nundi deleted data, strings, mariyu EXIF metadata extract chesi timeline reconstruct chestam.",
+            scenario: "Real-World Scenario: Suspect image file lo GPS coordinates mariyu camera details kanukkovadaniki 'exiftool' vaadatham.",
+            command: "strings unknown_binary | grep -E '([0-9]{1,3}\\.){3}[0-9]{1,3}'",
+            question: "Forensics lo RAM (Memory) data ni Hard Disk data kante mundu collect cheyali ane rule peru enti? (Order of Volatility)",
+            answer: "Order of Volatility"
+          },
+          {
+            title: "Module 3: YARA Rules & Malware Triage",
+            concept: "YARA rules text strings leda binary patterns aadharanga malware families ni identify chestayi. Blue team engineers custom YARA signatures raasi endpoints mariyu email gateways lo scan chestaru.",
+            scenario: "Real-World Scenario: Oka suspicious script lo specific C2 URL pattern dorikithe, daaniki YARA rule raasi organization motham scan cheyochu.",
+            command: "file sample.bin && sha256sum sample.bin",
+            question: "Malware samples ni text/binary patterns dwara identify cheyadaniki vaade rule language peru enti?",
+            answer: "YARA"
+          },
+          {
+            title: "Module 4: Linux Server Hardening & Fail2Ban",
+            concept: "Server hardening lo root SSH login disable cheyadam ('PermitRootLogin no'), password login badulu SSH keys vaadadam, UFW firewall enable cheyadam, mariyu Fail2Ban tho brute-force IPs ni auto-ban cheyadam untayi.",
+            scenario: "Real-World Scenario: Public cloud Linux VM launch chesina 5 nimishallo automated SSH bots attack start chestayi — SSH key-only auth pettadam best defense.",
+            command: "grep -E 'PermitRootLogin|PasswordAuthentication' /etc/ssh/sshd_config",
+            question: "Linux SSH configuration file full path enti?",
+            answer: "/etc/ssh/sshd_config"
+          }
+        ]
+      },
+      devops: {
+        badge: "Infrastructure & DevSecOps • 4 Modules",
+        title: "⚙️ DevOps & Cloud Security (Complete)",
+        desc: "Git workflows, Docker Container Hardening, CI/CD Pipeline Security, mariyu Cloud IAM.",
+        modules: [
+          {
+            title: "Module 1: Git Security & Secret Hygiene",
+            concept: "Git version control code changes track chestundi. Public or private repos lo API keys, database passwords, leda '.env' files eppudu commit cheyakudadu. Pre-commit hooks secrets ni commit kakunda block chestayi.",
+            scenario: "Real-World Scenario: Gitleaks lanti tools vaadi Git commit history lo accidentally push ayina AWS keys ni scan chesi revoke chestam.",
+            command: "git status && cat .gitignore",
+            question: "Sensitive files Git tracking nundi exclude cheyadaniki create chese config file peru enti?",
+            answer: ".gitignore"
+          },
+          {
+            title: "Module 2: Docker Architecture & Container Security",
+            concept: "Docker applications ni isolated containers lo package chestundi. Security best practices: official minimal base images ('alpine') vaadadam, container ni 'root' user ga run cheyakunda non-root user create cheyadam.",
+            scenario: "Real-World Scenario: Dockerfile lo 'USER appuser' add cheyadam valla container compromise ayina host privileges escalate avvakunda untayi.",
+            command: "docker ps --format 'table {{.ID}}\\t{{.Image}}\\t{{.Ports}}'",
+            question: "Docker container build cheyadaniki instructions rase file peru enti?",
+            answer: "Dockerfile"
+          },
+          {
+            title: "Module 3: CI/CD Pipeline Security (SAST & DAST)",
+            concept: "CI/CD (GitHub Actions, Jenkins) code ni automatic ga test & deploy chestundi. DevSecOps lo pipeline lo SAST (Static Application Security Testing - source code scan) mariyu Dependency scanning integrate chestam.",
+            scenario: "Real-World Scenario: Developer pull request create cheyagane GitHub Actions automatic ga vulnerable npm/pip packages kosam check chestundi.",
+            command: "npm audit --audit-level=high",
+            question: "Application run cheyakunda source code ni direct ga scan chese testing method peru enti? (SAST or DAST)",
+            answer: "SAST"
+          },
+          {
+            title: "Module 4: Cloud Security & S3/Storage Hardening",
+            concept: "Cloud (AWS, Azure, GCP) Shared Responsibility Model lo cloud provider hardware secure chestundi, kaani customer data, IAM roles, firewall security groups, mariyu storage bucket permissions secure cheyali.",
+            scenario: "Real-World Scenario: Cloud storage bucket (AWS S3) accidental ga 'Public Read' unte sensitive customer backups leak avuthayi — 'Block Public Access' eppudu ON lo unchali.",
+            command: "curl -s http://169.254.169.254/latest/meta-data/  # Cloud IMDS check",
+            question: "Cloud security lo provider mariyu customer madhya responsibilities divide chese model peru enti? (Shared Responsibility Model)",
+            answer: "Shared Responsibility Model"
+          }
+        ]
+      }
+    };
+
+    function loadTrack(trackKey) {
+      const track = coursesData[trackKey] || coursesData.networking;
+
+      document.querySelectorAll('.track-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + trackKey);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.getElementById('trackBadge').textContent = track.badge;
+      document.getElementById('trackTitle').textContent = track.title;
+      document.getElementById('trackDesc').textContent = track.desc;
+
+      const container = document.getElementById('modulesContainer');
+      container.innerHTML = '';
+
+      track.modules.forEach((mod, index) => {
+        const modHTML = `
+          <div class="glass-card p-6 rounded-2xl">
+            <h2 class="text-xl font-bold text-white mb-3">${mod.title}</h2>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">${mod.concept}</p>
+            
+            <div class="bg-slate-900/90 border-l-4 border-l-cyan-400 p-4 rounded-r-xl mb-4">
+              <p class="text-xs text-cyan-300 font-semibold">${mod.scenario}</p>
+            </div>
+
+            <div class="bg-black border border-slate-800 rounded-lg p-3 mb-5 font-mono text-xs text-emerald-400">
+              $ ${mod.command}
+            </div>
+
+            <div class="border-t border-slate-800 pt-4">
+              <p class="text-sm font-semibold text-amber-300 mb-2">🧠 Quick Check: ${mod.question}</p>
+              <div class="flex gap-2 max-w-md">
+                <input type="text" id="ans-${trackKey}-${index}" placeholder="Type your answer..." class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <button onclick="checkQuiz('${trackKey}', ${index}, '${mod.answer}')" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-1.5 rounded-lg text-sm">Verify</button>
+              </div>
+              <p id="res-${trackKey}-${index}" class="text-xs mt-2 font-semibold"></p>
+            </div>
+          </div>
+        `;
+        container.innerHTML += modHTML;
+      });
+    }
+
+    function checkQuiz(trackKey, index, correctAns) {
+      const userVal = document.getElementById(`ans-${trackKey}-${index}`).value.trim().toLowerCase();
+      const resBox = document.getElementById(`res-${trackKey}-${index}`);
+      if (userVal === correctAns.toLowerCase()) {
+        resBox.style.color = "#10b981";
+        resBox.textContent = "🎉 Correct! +50 XP Earned & Module Completed.";
+        if (typeof awardProgress === "function") {
+          awardProgress(`${trackKey}_${index}`, 50);
+        }
+      } else {
+        resBox.style.color = "#f43f5e";
+        resBox.textContent = "❌ Try again! Read the concept above carefully.";
+      }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialTrack = urlParams.get('track') || 'networking';
+    loadTrack(initialTrack);
+  </script>
+</body>
+</html>
